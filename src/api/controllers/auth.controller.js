@@ -1,7 +1,7 @@
 const bcrypt = require("bcrypt");
-const User = require("../api/models/User.model");
-const cloudinary = require("../config/cloudinary");
-const { signToken } = require("../utils/token");
+const User = require("../models/User.model");
+const cloudinary = require("../../config/cloudinary");
+const { signToken } = require("../../utils/token");
 const { uploadToCloudinary } = require("../middlewares/upload.middleware");
 
 const register = async (req, res) => {
@@ -18,19 +18,16 @@ const register = async (req, res) => {
       return res.status(400).json({ message: "Image is required" });
     }
 
-    // ✅ Validar duplicados antes de subir imagen (evita basura en Cloudinary)
     const exists = await User.findOne({ $or: [{ email }, { username }] });
     if (exists) return res.status(409).json({ message: "User already exists" });
 
-    // ✅ Subir imagen
     uploaded = await uploadToCloudinary(req.file.buffer, "daw-users");
 
-    // ✅ Crear usuario (password se hashea en el modelo)
     const user = await User.create({
       username,
       email,
-      password, // NO hasheamos aquí
-      role: "user", // ✅ siempre user
+      password,
+      role: "user",
       image: { url: uploaded.secure_url, public_id: uploaded.public_id },
       posts: [],
     });
@@ -49,7 +46,6 @@ const register = async (req, res) => {
       },
     });
   } catch (err) {
-    // ✅ Rollback: si subimos imagen pero falla DB, borramos la imagen "huérfana"
     if (uploaded?.public_id) {
       try {
         await cloudinary.uploader.destroy(uploaded.public_id);

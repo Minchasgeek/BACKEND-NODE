@@ -183,6 +183,11 @@ Esto evita duplicados y mantiene los datos previos.
 | PUT | /api/posts/:id | Admin | JSON | Actualiza post |
 | DELETE | /api/posts/:id | Admin | - | Elimina post |
 
+## Usuario Admin (para corrección)
+
+Email: pedro1@gmail.com  
+Password: Admin1234
+
 ## Scripts disponibles
 ```bash
 npm run dev     # Arranca con nodemon
