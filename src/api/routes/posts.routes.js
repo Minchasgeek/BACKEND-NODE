@@ -1,7 +1,7 @@
 const router = require("express").Router();
 const auth = require("../middlewares/auth.middleware");
 const { isAdmin } = require("../middlewares/role.middleware");
-const { getAll, getOne, create, update, remove } = require("../controllers/posts.controller");
+const { getAll, getOne, create, update, remove } = require("../api/controllers/posts.controller");
 
 // Si quieres que posts sea público: no pongas auth en GET
 router.get("/", getAll);

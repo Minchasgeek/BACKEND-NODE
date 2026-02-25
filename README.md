@@ -153,122 +153,35 @@ Esto evita duplicados y mantiene los datos previos.
 
 ## Endpoints
 
-Auth
-Register (con imagen)
+## Endpoints
 
-- POST /api/auth/register
+### Auth
 
-Body: form-data
+| Método | Endpoint | Auth | Body | Descripción |
+|---|---|---|---|---|
+| POST | /api/auth/register | No | form-data: username, email, password, image | Registro con imagen (Cloudinary) |
+| POST | /api/auth/login | No | JSON: email, password | Login y token |
 
-username (string)
+### Users
 
-email (string)
+| Método | Endpoint | Auth | Body | Descripción |
+|---|---|---|---|---|
+| GET | /api/users/me | Sí | - | Devuelve el usuario logueado |
+| GET | /api/users | Admin | - | Lista todos los usuarios |
+| PATCH | /api/users/me | Sí | form-data opcional: username, email, password, image | Actualiza mis datos |
+| PATCH | /api/users/:id/role | Admin | JSON: role | Cambia el rol de un usuario |
+| PATCH | /api/users/:id/posts | Sí | JSON: postIds[] | Añade posts sin duplicados (valida existencia) |
+| DELETE | /api/users/:id | Sí | - | Borra cuenta (propia o cualquier cuenta si admin) |
 
-password (string)
+### Posts
 
-image (file)
-
-Respuesta: token + datos del usuario
-
-Login
-
-- POST /api/auth/login
-
-Body (JSON):
-```bash
-{
-  "email": "pepe@gmail.com",
-  "password": "123456"
-}
-```
-
-Respuesta: token + datos del usuario
-
-Users (requiere token)
-
-Header obligatorio en rutas protegidas:
-
-Authorization: Bearer TU_TOKEN
-
-Obtener mi usuario
-
-- GET /api/users/me
-
-Obtener todos los usuarios (solo admin)
-
-- GET /api/users
-
-Cambiar rol de un usuario (solo admin)
-
-- PATCH /api/users/:id/role
-
-Body (JSON):
-```bash
-
-{ "role": "admin" }
-
-```
-Solo admin puede cambiar roles
-
-Un user normal no puede cambiar roles (ni el suyo ni de otros)
-
-Añadir posts al usuario (sin duplicados)
-
-PATCH /api/users/:id/posts
-
-Body (JSON):
-```bash
-{
-  "postIds": ["ID_POST_1", "ID_POST_2"]
-}
-```
-
-Un user normal solo puede modificar su propio array
-
-Un admin puede modificar el array de cualquier usuario
-
-Si se envían IDs repetidos, no se duplican
-
-Eliminar usuario
-
-- DELETE /api/users/:id
-
-user: solo puede borrar su propia cuenta
-
-admin: puede borrar cualquier cuenta
-
-Al borrar usuario se borra también la imagen en Cloudinary
-
-## Post (CRUD)
-
-Listar posts (público)
-
-- GET /api/posts
-
-Obtener 1 post (público)
-
-- GET /api/posts/:id
-
-Crear post (solo admin)
-
-- POST /api/posts
-
-Body (JSON):
-```bash
-
-{
-  "title": "Post nuevo",
-  "content": "Contenido..."
-}
-```
-
-Actualizar post (solo admin)
-
-- PUT /api/posts/:id
-
-Borrar post (solo admin)
-
-- DELETE /api/posts/:id
+| Método | Endpoint | Auth | Body | Descripción |
+|---|---|---|---|---|
+| GET | /api/posts | No | - | Lista posts |
+| GET | /api/posts/:id | No | - | Obtiene 1 post |
+| POST | /api/posts | Admin | JSON: title, content | Crea post |
+| PUT | /api/posts/:id | Admin | JSON | Actualiza post |
+| DELETE | /api/posts/:id | Admin | - | Elimina post |
 
 ## Scripts disponibles
 ```bash

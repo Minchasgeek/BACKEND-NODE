@@ -1,4 +1,4 @@
-const Post = require("../models/Post.model");
+const Post = require("../api/models/Post.model");
 
 const getAll = async (req, res) => {
   const posts = await Post.find();
